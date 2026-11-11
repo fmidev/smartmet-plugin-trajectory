@@ -1,0 +1,49 @@
+{
+  "schema": "smartmet-config-schema/1",
+  "module": "plugins.trajectory",
+  "package": "smartmet-plugin-trajectory",
+  "format": "libconfig",
+  "doc": "Trajectory plugin: air parcel trajectories and plumes calculated from querydata model levels. All settings are request defaults.",
+  "root": {
+    "type": "group",
+    "settings": {
+      "url": { "type": "string", "default": "/trajectory", "doc": "URL of the plugin." },
+      "templates": {
+        "type": "string",
+        "default": "/usr/share/smartmet/trajectory",
+        "format": "path",
+        "pathBase": "absolute",
+        "doc": "Directory of the output templates (<format>.c2t)."
+      },
+      "format": { "type": "string", "default": "kml", "doc": "Default output format: a template name such as gpx, kml, kmz, kmlx, kmzx or xml, or debug." },
+      "model": {
+        "type": "string",
+        "default": "ecmwf_eurooppa_mallipinta",
+        "refersTo": { "module": "engines.querydata", "names": "producers", "aliases": "alias" },
+        "doc": "Default querydata producer (or alias); must have hybrid or pressure levels."
+      },
+      "timestep": { "type": "int", "default": 10, "min": 1, "max": 1440, "unit": "minutes", "doc": "Default time step; requests outside 1-1440 are refused." },
+      "length": { "type": "int", "default": 24, "min": 0, "max": 744, "unit": "hours", "doc": "Default simulation length; requests over 744 hours are refused." },
+      "pressure": { "type": "float", "default": 850.0, "unit": "hPa", "doc": "Default start pressure." },
+      "isentropic": { "type": "bool", "default": false, "doc": "Calculate isentropic trajectories by default." },
+      "plume": {
+        "type": "group",
+        "doc": "Default plume perturbations.",
+        "settings": {
+          "disturbance": { "type": "float", "default": 25.0, "unit": "percent", "doc": "Disturbance percentage." },
+          "range": { "type": "float", "default": 0.0, "unit": "hPa", "doc": "Pressure perturbation." },
+          "radius": { "type": "float", "default": 0.0, "unit": "km", "doc": "Horizontal perturbation." },
+          "interval": { "type": "int", "default": 0, "min": 0, "unit": "minutes", "doc": "Start time perturbation." }
+        }
+      },
+      "kml": {
+        "type": "group",
+        "doc": "Default KML display options.",
+        "settings": {
+          "tessellate": { "type": "bool", "default": false },
+          "extrude": { "type": "bool", "default": false }
+        }
+      }
+    }
+  }
+}
