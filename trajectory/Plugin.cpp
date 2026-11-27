@@ -22,6 +22,7 @@
 #include <macgyver/TimeParser.h>
 #include <newbase/NFmiFastQueryInfo.h>
 #include <newbase/NFmiGlobals.h>
+#include <newbase/NFmiGrid.h>
 #include <newbase/NFmiLevelType.h>
 #include <newbase/NFmiMetTime.h>
 #include <newbase/NFmiParameterName.h>
@@ -479,6 +480,43 @@ void validate_simulation_size(unsigned long timestep,
 
 // ----------------------------------------------------------------------
 /*!
+ * \brief Verify the data has what the simulation needs at its start
+ *
+ * Without these the simulation would produce an empty or a one point product.
+ * The checks are the same as in qdtrajectory.
+ */
+// ----------------------------------------------------------------------
+
+void check_simulation_start(NFmiFastQueryInfo &info, const NFmiTrajectory &trajectory)
+{
+  if (!info.Param(kFmiWindSpeedMS) || !info.Param(kFmiWindDirection))
+    throw Fmi::Exception(BCP, "The data has no wind speed and direction");
+
+  if (info.SizeLevels() > 1 && !info.Param(kFmiVelocityPotential) &&
+      !info.Param(kFmiVerticalVelocityMMS))
+    throw Fmi::Exception(BCP, "The data has no vertical velocity");
+
+  if (trajectory.Isentropic() && !info.Param(kFmiPotentialTemperature))
+    throw Fmi::Exception(BCP, "Isentropic trajectories need potential temperature in the data");
+
+  const NFmiPoint &latlon = trajectory.LatLon();
+  if (!info.IsGrid() || !info.Grid()->IsInside(latlon))
+  {
+    std::ostringstream msg;
+    msg << "The simulation start " << latlon.X() << "," << latlon.Y()
+        << " is outside the data area";
+    throw Fmi::Exception(BCP, msg.str());
+  }
+
+  if (!info.IsInside(trajectory.Time()))
+    throw Fmi::Exception(BCP,
+                         "The simulation start time " +
+                             std::string(trajectory.Time().ToStr(kYYYYMMDDHHMM).CharPtr()) +
+                             " is outside the data times");
+}
+
+// ----------------------------------------------------------------------
+/*!
  * \brief Set the start pressure (range) from the start height (range)
  */
 // ----------------------------------------------------------------------
@@ -677,6 +715,7 @@ std::string Trajectory::Plugin::query(const SmartMet::Spine::Reactor& /* theReac
 
     // Calculate the trajectories
     auto qi = q->info();
+    check_simulation_start(*qi, *trajectory);
     NFmiTrajectorySystem::CalculateTrajectory(trajectory, qi);
 
     // Convert the results to a string

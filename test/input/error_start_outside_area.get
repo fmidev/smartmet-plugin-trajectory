@@ -1,0 +1,1 @@
+GET /trajectory?model=ecmwf_skandinavia_painepinta&lonlat=0,0&starttime=200809091200&length=6&timestep=60&pressure=850&format=xml HTTP/1.0
