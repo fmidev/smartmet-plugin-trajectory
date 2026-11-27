@@ -36,6 +36,11 @@ else
 GEONAMES_HOST_EDIT := cat
 endif
 
+# The output templates are installed by smartmet-library-trajectory. To test with the templates
+# of a library source tree: make test TRAJECTORY_TEMPLATES=/path/to/trajectory/tmpl/
+TRAJECTORY_TEMPLATES ?= /usr/share/smartmet/trajectory/
+export TRAJECTORY_TEMPLATES
+
 TESTER_PARAM := --handler=/trajectory --reactor-config=cnf/reactor.conf -e tmp/
 
 test: $(TEST_PREPARE_TARGETS)

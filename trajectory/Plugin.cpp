@@ -156,9 +156,17 @@ void hash_trajector(CTPP::CDT &hash,
 
       group["longitude"] = round(10000 * points[i].X()) / 10000;
       group["latitude"] = round(10000 * points[i].Y()) / 10000;
+      // Missing values are not set, the templates test haspressure and hasheight and leave
+      // the value out (kFloatMissing would be printed as 32700)
+      const float pressure = pressures[i];
+      const float height = heights[i];
+      group["haspressure"] = (pressure != kFloatMissing ? 1 : 0);
+      group["hasheight"] = (height != kFloatMissing ? 1 : 0);
       // Round in double precision, a rounded float would print as for example 458.200012207
-      group["pressure"] = std::round(10.0 * pressures[i]) / 10.0;
-      group["height"] = std::round(10.0 * heights[i]) / 10.0;
+      if (pressure != kFloatMissing)
+        group["pressure"] = std::round(10.0 * pressure) / 10.0;
+      if (height != kFloatMissing)
+        group["height"] = std::round(10.0 * height) / 10.0;
 
       t.ChangeByMinutes(timestep);
     }

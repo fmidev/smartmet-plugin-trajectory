@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>Trajectory simulation with ECMWF level</name>
+<Placemark>
+<name>Simulation start point</name>
+<Point>
+<coordinates>24.94,60.17</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Main trajectory</name>
+<LineString>
+<TimeSpan>
+<begin>2008-09-18T21:00:00</begin>
+<end>2008-09-19T01:00:00</end>
+</TimeSpan>
+<coordinates>
+24.94,60.17,1341.4
+24.2745,60.4961,1512.3
+23.5602,60.8362,1592
+22.8405,61.1596,1558.7
+22.1185,61.4321
+</coordinates>
+</LineString>
+</Placemark>
+</Document>
+</kml>

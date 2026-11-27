@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<trajectories producer="ECMWF level" direction="1" lon="24.94" lat="60.17" pressure="850">
+<trajectory index="0" name="Main trajectory">
+<point time="20080918T210000" lon="24.94" lat="60.17" pressure="850" height="1341.4"/>
+<point time="20080918T220000" lon="24.2745" lat="60.4961" pressure="831.4" height="1512.3"/>
+<point time="20080918T230000" lon="23.5602" lat="60.8362" pressure="822.7" height="1592"/>
+<point time="20080919T000000" lon="22.8405" lat="61.1596" pressure="825.9" height="1558.7"/>
+<point time="20080919T010000" lon="22.1185" lat="61.4321" pressure="835.7"/>
+</trajectory>
+</trajectories>
