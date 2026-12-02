@@ -2,7 +2,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet trajectory plugin
 Name: %{SPECNAME}
-Version: 26.11.13
+Version: 26.12.2
 Release: 1%{?dist}.fmi
 License: FMI
 Group: SmartMet/Pluginss
@@ -23,22 +23,22 @@ BuildRequires: rpm-build
 BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: %{smartmet_boost}-devel
-BuildRequires: smartmet-library-spine-devel >= 26.11.11
+BuildRequires: smartmet-library-spine-devel >= 26.12.2
 BuildRequires: smartmet-library-trajectory-devel >= 26.10.16
-BuildRequires: smartmet-library-macgyver-devel >= 26.11.3
-BuildRequires: smartmet-library-timeseries-devel >= 26.11.4
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
+BuildRequires: smartmet-library-timeseries-devel >= 26.12.2
 BuildRequires: smartmet-engine-geonames-devel >= 26.10.16
 BuildRequires: smartmet-engine-querydata-devel >= 26.11.5
-BuildRequires: smartmet-library-smarttools-devel
+BuildRequires: smartmet-library-smarttools-devel >= 26.12.2
 BuildRequires: bzip2-devel
 BuildRequires: zlib-devel
 Requires: libconfig17
-Requires: smartmet-library-macgyver >= 26.11.3
+Requires: smartmet-library-macgyver >= 26.12.2
 Requires: smartmet-library-trajectory >= 26.10.17
 Requires: smartmet-engine-geonames >= 26.10.17
 Requires: smartmet-engine-querydata >= 26.11.5
 Requires: smartmet-server >= 26.10.17
-Requires: smartmet-library-spine >= 26.11.11
+Requires: smartmet-library-spine >= 26.12.2
 %if 0%{rhel} >= 7
 Requires: %{smartmet_boost}-iostreams
 Requires: %{smartmet_boost}-thread
@@ -77,6 +77,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/plugins/%{DIRNAME}.so
 
 %changelog
+* Wed Dec 2 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
+- Rebuilt against smartmet-library-spine 26.12.2 to get the fix to get_config_param, which
+  returned true for a missing nested setting path
+
 * Fri Nov 13 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.13-1.fmi
 - Include cleanup: files include what they use, unnecessary includes removed. No functional changes
 
