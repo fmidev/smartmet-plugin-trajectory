@@ -4,7 +4,7 @@ Summary: SmartMet trajectory plugin
 Name: %{SPECNAME}
 Version: 26.12.11
 Release: 1%{?dist}.fmi
-License: FMI
+License: MIT
 Group: SmartMet/Pluginss
 URL: https://github.com/fmidev/smartmet-plugin-trajectory
 Source0: %{name}.tar.gz
