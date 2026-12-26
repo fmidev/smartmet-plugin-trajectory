@@ -569,7 +569,8 @@ std::string gzip_compress(const std::string &theString)
   filter.push(boost::iostreams::gzip_compressor());
   filter.push(out);
   filter << theString;
-  filter.flush();
+  // Closing the filter writes the end of the compressed data
+  filter.reset();
   return out.str();
 }
 
