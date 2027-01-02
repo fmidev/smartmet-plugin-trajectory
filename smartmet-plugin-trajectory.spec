@@ -2,7 +2,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet trajectory plugin
 Name: %{SPECNAME}
-Version: 26.12.28
+Version: 27.1.2
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Pluginss
@@ -24,8 +24,8 @@ BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: %{smartmet_boost}-devel
 BuildRequires: smartmet-library-spine-devel >= 26.12.3
-BuildRequires: smartmet-library-trajectory-devel >= 26.12.3-2
-BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
+BuildRequires: smartmet-library-trajectory-devel >= 27.1.2
+BuildRequires: smartmet-library-macgyver-devel >= 27.1.2
 BuildRequires: smartmet-library-timeseries-devel >= 26.12.3
 BuildRequires: smartmet-engine-geonames-devel >= 26.12.3-2
 BuildRequires: smartmet-engine-querydata-devel >= 26.12.3
@@ -33,8 +33,8 @@ BuildRequires: smartmet-library-smarttools-devel >= 26.12.3
 BuildRequires: bzip2-devel
 BuildRequires: zlib-devel
 Requires: libconfig17
-Requires: smartmet-library-macgyver >= 26.12.3
-Requires: smartmet-library-trajectory >= 26.12.3-2
+Requires: smartmet-library-macgyver >= 27.1.2
+Requires: smartmet-library-trajectory >= 27.1.2
 Requires: smartmet-engine-geonames >= 26.12.3-2
 Requires: smartmet-engine-querydata >= 26.12.3
 Requires: smartmet-server >= 26.12.3
@@ -45,7 +45,7 @@ Requires: %{smartmet_boost}-thread
 %endif
 #TestRequires: smartmet-utils-devel >= 26.9.3
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.11
-#TestRequires: smartmet-library-trajectory >= 26.12.3-2
+#TestRequires: smartmet-library-trajectory >= 27.1.2
 #TestRequires: smartmet-engine-geonames >= 26.12.3-2
 #TestRequires: smartmet-engine-grid >= 26.12.3
 #TestRequires: smartmet-engine-querydata >= 26.12.3
@@ -80,6 +80,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/config-schema/plugins.trajectory.json
 
 %changelog
+* Sat Jan 02 2027 Mika Heiskanen <mika.heiskanen@fmi.fi> - 27.1.2-1.fmi
+- Use the new template engine of macgyver: Fmi::CDT and Fmi::TemplateFormatter
+- The output templates are source files (*.tmpl), which smartmet-library-trajectory 27.1.2 installs to /usr/share/smartmet/trajectory. Customized templates must be .tmpl files
+- Requires smartmet-library-macgyver >= 27.1.2 and smartmet-library-trajectory >= 27.1.2
+
 * Mon Dec 28 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.28-1.fmi
 - Fixed truncated gzip output
 

@@ -13,7 +13,7 @@
         "default": "/usr/share/smartmet/trajectory",
         "format": "path",
         "pathBase": "absolute",
-        "doc": "Directory of the output templates (<format>.c2t)."
+        "doc": "Directory of the output templates (<format>.tmpl)."
       },
       "format": { "type": "string", "default": "kml", "doc": "Default output format: a template name such as gpx, kml, kmz, kmlx, kmzx or xml, or debug." },
       "model": {

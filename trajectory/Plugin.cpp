@@ -9,11 +9,11 @@
 #include <boost/iostreams/filter/gzip.hpp>
 #include <boost/iostreams/filtering_stream.hpp>
 #include <boost/thread.hpp>
-#include <ctpp2/CDT.hpp>
 #include <engines/geonames/Engine.h>
 #include <engines/querydata/Engine.h>
 #include <engines/querydata/Q.h>
 #include <macgyver/AnsiEscapeCodes.h>
+#include <macgyver/CDT.h>
 #include <macgyver/DateTime.h>
 #include <macgyver/Exception.h>
 #include <macgyver/StringConversion.h>
@@ -98,7 +98,7 @@ Fmi::DateTime parse_starttime(const std::string &theStr, unsigned long theTimeSt
  */
 // ----------------------------------------------------------------------
 
-void hash_trajector(CTPP::CDT &hash,
+void hash_trajector(Fmi::CDT &hash,
                     uint32_t index,
                     const NFmiSingleTrajector &trajector,
                     unsigned int theTimeStep,
@@ -139,7 +139,7 @@ void hash_trajector(CTPP::CDT &hash,
 
     for (uint32_t i = 0; i < points.size(); i++)
     {
-      CTPP::CDT &group = hash["points"][i];
+      Fmi::CDT &group = hash["points"][i];
 
       Fmi::DateTime pt = t;
 
@@ -207,7 +207,7 @@ int pretty_direction(FmiDirection dir)
 
 // ----------------------------------------------------------------------
 /*!
- * \brief Build CTTP hash of the results
+ * \brief Build template hash of the results
  *
  * We assume the input hash is clear.
  *
@@ -228,7 +228,7 @@ int pretty_direction(FmiDirection dir)
  */
 // ----------------------------------------------------------------------
 
-void build_hash(CTPP::CDT &hash,
+void build_hash(Fmi::CDT &hash,
                 const NFmiTrajectory &trajectory,
                 bool tessellate,
                 bool extrude,
@@ -256,7 +256,7 @@ void build_hash(CTPP::CDT &hash,
       hash["plume"]["range"] = trajectory.StartPressureLevelRange();
     }
 
-    CTPP::CDT &tgroup = hash["trajectories"];
+    Fmi::CDT &tgroup = hash["trajectories"];
 
     uint32_t index = 0;
     hash_trajector(tgroup[index], index, trajectory.MainTrajector(), timestep, backwards);
@@ -289,13 +289,13 @@ std::string template_filename(const std::string &theFormat, const Config &theCon
   {
     // The format names a template file. It is an identifier (kml, gpx, xml, ...);
     // reject path separators and dots so a request cannot select an arbitrary
-    // *.c2t elsewhere on the host or probe for file existence. (Path traversal.)
+    // *.tmpl elsewhere on the host or probe for file existence. (Path traversal.)
     if (theFormat.empty() ||
         theFormat.find_first_of("/\\") != std::string::npos ||
         theFormat.find('.') != std::string::npos)
       throw Fmi::Exception(BCP, "Invalid format '" + theFormat + "'");
 
-    return (theConfig.defaultTemplateDirectory() + "/" + theFormat + ".c2t");
+    return (theConfig.defaultTemplateDirectory() + "/" + theFormat + ".tmpl");
   }
   catch (...)
   {
@@ -333,7 +333,7 @@ std::string format_result(const std::shared_ptr<NFmiTrajectory> &trajectory,
 
     // Build the hash
 
-    CTPP::CDT hash;
+    Fmi::CDT hash;
     build_hash(hash, *trajectory, tessellate, extrude, plumecount, timestep, backwards);
 
     // Format data using the template

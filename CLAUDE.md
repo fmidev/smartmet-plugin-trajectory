@@ -22,7 +22,7 @@ There is no test suite — the `test/` directory does not exist and CI tests are
 
 The plugin has four source files in `trajectory/`:
 
-- **Plugin.cpp/h** — `SmartMet::Plugin::Trajectory::Plugin` implements `SmartMetPlugin`. It registers the HTTP handler at the configured URL (default `/trajectory`), parses request parameters (location, model, pressure, timestep, length, direction, plume settings), obtains wind field data from the Querydata engine, runs `NFmiTrajectorySystem::CalculateTrajectory()`, and formats output using CTPP2 templates.
+- **Plugin.cpp/h** — `SmartMet::Plugin::Trajectory::Plugin` implements `SmartMetPlugin`. It registers the HTTP handler at the configured URL (default `/trajectory`), parses request parameters (location, model, pressure, timestep, length, direction, plume settings), obtains wind field data from the Querydata engine, runs `NFmiTrajectorySystem::CalculateTrajectory()`, and formats output using templates.
 - **Config.cpp/h** — Reads libconfig configuration (see `cnf/trajectory.conf.sample`) and provides defaults for all simulation parameters.
 
 The plugin is compiled into `trajectory.so`, which the SmartMet Server loads at runtime. It depends on two engines resolved at load time:
@@ -37,7 +37,7 @@ The actual trajectory math lives in `smartmet-library-trajectory` (`NFmiTrajecto
 
 ## Output formatting
 
-Results are formatted through CTPP2 templates (`.c2t` files) found in the template directory (default `/usr/share/smartmet/trajectory/`). The `debug` format bypasses templates and returns `NFmiTrajectory::ToXMLStr()` directly. KMZ/KMZX formats are gzip-compressed.
+Results are formatted through templates (`.tmpl` files, `Fmi::TemplateFormatter` of macgyver) found in the template directory (default `/usr/share/smartmet/trajectory/`). The `debug` format bypasses templates and returns `NFmiTrajectory::ToXMLStr()` directly. KMZ/KMZX formats are gzip-compressed.
 
 ## Dependencies
 
